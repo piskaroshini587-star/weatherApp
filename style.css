@@ -1,0 +1,171 @@
+/* Put this in style.css or inside <style> in your HTML head */
+
+/* Google font import */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+
+:root{
+  --bg-1: #4facfe;
+  --bg-2: #00f2fe;
+  --glass-bg: rgba(255,255,255,0.10);
+  --glass-border: rgba(255,255,255,0.22);
+  --accent: rgba(255,255,255,0.9);
+  --muted: rgba(255,255,255,0.75);
+  --shadow: 0 12px 40px rgba(2,6,23,0.35);
+  --radius: 16px;
+  --maxw: 720px;
+}
+
+*{box-sizing:border-box}
+html,body{
+  height:100%;
+  margin:0;
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+
+/* page background and center area */
+body{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:28px;
+  background: linear-gradient(135deg, var(--bg-1), var(--bg-2));
+  transition: background 350ms ease;
+}
+
+/* overall page wrapper to center content and limit width */
+.pg-wrap{
+  width:100%;
+  max-width: var(--maxw);
+  margin:0 auto;
+  display:flex;
+  flex-direction:column;
+  gap:20px;
+  align-items:center;
+  justify-content:flex-start;
+}
+
+/* make your original label/input/button stack vertically and appear as a single glass row on mobile/desktop */
+label[for="city"]{
+  display:block;
+  color:var(--muted);
+  font-weight:600;
+  margin-bottom:8px;
+  text-align:center;
+  font-size:1rem;
+}
+
+/* wrapper around search controls — we don't add markup, so style inputs directly */
+#input{
+  display:block;
+  width:320px;
+  max-width:100%;
+  padding:12px 14px;
+  border-radius:12px;
+  border:1px solid rgba(0,0,0,0.06);
+  background: rgba(255,255,255,0.92); /* readable input */
+  box-shadow: 0 4px 14px rgba(2,6,23,0.08) inset;
+  outline:none;
+  font-size:1rem;
+  transition: transform 160ms ease, box-shadow 160ms ease;
+  margin:0 auto 12px auto;
+}
+
+/* input focus */
+#input:focus{
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(2,6,23,0.18);
+}
+
+/* target the submit button you use: button with onclick getData() */
+button[onclick="getData()"]{
+  display:inline-block;
+  width:160px;
+  max-width:100%;
+  padding:10px 14px;
+  border-radius:10px;
+  border:none;
+  cursor:pointer;
+  font-weight:700;
+  color: white;
+  background: linear-gradient(180deg, rgba(255,255,255,0.12), rgba(255,255,255,0.06));
+  border: 1px solid rgba(255,255,255,0.2);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  box-shadow: var(--shadow);
+  transition: transform 150ms ease, opacity 150ms ease;
+  margin: 0 auto;
+}
+
+/* hover state */
+button[onclick="getData()"]:hover{
+  transform: translateY(-3px);
+  opacity:0.95;
+}
+
+/* MAIN result area: show as a glass card below the search controls */
+#main{
+  width:100%;
+  max-width:520px;
+  min-height:120px;
+  margin-top:18px; /* ensures it sits below */
+  padding:18px 20px;
+  border-radius: var(--radius);
+  background: linear-gradient(180deg, rgba(255,255,255,0.09), rgba(255,255,255,0.04));
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow);
+  color: var(--accent);
+  font-weight:700;
+  font-size:2.25rem;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: transform 240ms ease, box-shadow 240ms ease;
+  word-break:break-word;
+}
+
+/* when result is empty show a subtle hint */
+#main:empty{
+  font-size:1rem;
+  color:var(--muted);
+  min-height:80px;
+  font-weight:600;
+}
+
+/* small meta lines inside main can be multiple lines: ensure break and stacked layout */
+#main .line{
+  display:block;
+  font-size:1rem;
+  font-weight:500;
+  color: var(--muted);
+}
+
+/* Responsive tweaks */
+@media (max-width:640px){
+  body{ padding:16px; }
+  #input { width:100%; padding:12px; }
+  button[onclick="getData()"]{ width:100%; padding:12px; margin-top:6px; }
+  #main{ font-size:1.6rem; padding:14px; min-height:110px; }
+}
+
+/* Extra polish — subtle floating effect on whole card when non-empty */
+#main:not(:empty){
+  transform: translateY(-4px);
+}
+
+/* Accessibility: focus outline */
+#input:focus, button[onclick="getData()"]:focus{
+  outline: 3px solid rgba(255,255,255,0.12);
+  outline-offset: 3px;
+}
+
+/* OPTIONAL: a small utility so if your JS injects plain text values we encourage multi-line output:
+   You can insert newline characters (\n) from JS and they'll show line-by-line with white-space:pre-line */
+#main { white-space: pre-line; }
+
+
+
